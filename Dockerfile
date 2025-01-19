@@ -12,5 +12,9 @@ RUN pip3 install dbt
 RUN pip3 install dbt-postgres
 RUN pip3 install requests
 RUN apt-get -y install postgresql-client
+RUN apt-get -y install git
+
+RUN cd dbt && dbt deps
+RUN cd ..
 
 CMD python3 dbt/dmp.py
